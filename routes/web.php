@@ -21,3 +21,7 @@ Route::post('/todos', [ToDoController::class, 'store']);
 Route::post('/diaries', [DiariesController::class, 'store']);
 Route::get('/todos/{todo}/edit', [ToDoController::class, 'edit']);  
 Route::put('/todos/{todo}', [ToDoController::class, 'update']);
+Route::get('/diaries/{diary}/edit', [DiariesController::class, 'edit']);
+Route::get('/diaries/{diary}', [DiariesController::class, 'update']);
+Route::delete('/todos/{todo}', [ToDoController::class, 'destroy']);
+Route::delete('/diaries/{diary}', [DiariesController::class, 'update']);

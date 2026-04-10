@@ -21,5 +21,11 @@
 @enderror
         
               
+<form action="{{$todo->id}}" method="POST">
+        @csrf
+        @method ("delete")
+        <button>Delete</button>
+    </form>
+
 
 </html>

@@ -50,6 +50,10 @@ public function edit(ToDo $todo)
         $todo->content = $validated["content"];
         $todo->completed = $validated["completed"];
         $todo->save();
-
+        return redirect('/todos');
+    }
+    public function destroy(ToDo $todo){
+        $todo->delete();
+        return redirect("/todos");
     }
 }

@@ -29,4 +29,24 @@ class DiariesController extends Controller
     public function create(){
         return view('diaries.create');
 }
+public function edit(Diary $diary)
+    {
+        return view("diaries.edit", compact("diary"));
+    }
+    public function update(Request $request, diary $diary)    
+    {
+        $validated = $request->validate([
+            'content' => 'required|string|max:255',
+            'completed' => 'boolean',
+        ]);
+
+        $diary->content = $validated["content"];
+        $diary->completed = $validated["completed"];
+        $diary->save();
+
+    }
+    public function destroy(Diary $diary){
+        $diary->delete();
+        return redirect("/diaries");
+    }
 }

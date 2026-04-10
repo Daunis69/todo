@@ -24,5 +24,8 @@
             @error("completed")
             <p>{{ $message }}</p>
             @enderror
+            @error("content")
+            <p>{{ $message }}</p>
+            @enderror
     </form>
 </x-layout>
